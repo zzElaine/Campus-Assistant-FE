@@ -18,6 +18,7 @@ import { CanvasRenderer } from "echarts/renderers";
 
 echarts.use([GridComponent, LineChart, CanvasRenderer, UniversalTransition]);
 import dayjs from "dayjs";
+import { KEY,API_24H } from "@/common/constrant";
 export default {
   data() {
     return {
@@ -30,12 +31,14 @@ export default {
     };
   },
   methods: {
+    //获取api数据
     getData() {
       axios
-        .get("https://devapi.qweather.com/v7/weather/24h", {
+        .get(API_24H, {
           params: {
-            key: "ca3295fc7d35456e9f0997be97aeba9c",
-            location: "101010100",
+            key: KEY,
+            //从storede state中获取location
+            location: this.$store.state.location.id,
           },
         })
         .then((res) => {
