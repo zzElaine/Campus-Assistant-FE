@@ -5,3 +5,5 @@ export const API_24H = "https://devapi.qweather.com/v7/weather/24h"
 export const API_72H = ""
 //城市搜索获取地理位置信息的API
 export const API_CITY = "https://geoapi.qweather.com/v2/city/lookup"
+//天气实况api
+export const API_NOW = "https://devapi.qweather.com/v7/weather/now"

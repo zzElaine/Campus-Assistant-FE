@@ -1,5 +1,17 @@
 <template>
   <div class="about">
-    <h1>This is an about page</h1>
+    <GeoLocation/>
+    <NowWeather/>
   </div>
 </template>
+
+<script>
+import GeoLocation from '@/components/GeoLocation.vue';
+import NowWeather from '@/components/NowWeather.vue';
+export default {
+  components:{
+    GeoLocation,
+    NowWeather
+  }
+  }
+</script>

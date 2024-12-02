@@ -19,6 +19,8 @@ import { CanvasRenderer } from "echarts/renderers";
 echarts.use([GridComponent, LineChart, CanvasRenderer, UniversalTransition]);
 import dayjs from "dayjs";
 import { KEY,API_24H } from "@/common/constrant";
+//引入mapstate函数
+// import { mapState } from "vuex";
 export default {
   data() {
     return {
@@ -35,67 +37,8 @@ export default {
     location() {
       return this.$store.state.location.id;
     },
+    // ...mapState(["location"])
   },
-  // methods: {
-  //   //获取api数据
-  //   getData() {
-  //     axios
-  //       .get(API_24H, {
-  //         params: {
-  //           key: KEY,
-  //           location: this.location,
-  //         },
-  //       })
-  //       .then((res) => {
-  //         const hourly= res.data.hourly;
-  //         this.updateTime = dayjs(res.data.updateTime).format("YYYY-MM-DD HH:mm:ss")
-  //         this.weatherData.fxTime=[]
-  //         this.weatherData.temp=[]
-  //         hourly.forEach(element => {
-  //           this.weatherData.fxTime.push(element.fxTime)
-  //           this.weatherData.temp.push(element.temp)
-  //         });
-  //         this.initChart(
-  //           this.hourWeatherData.fxTime,
-  //           this.hourWeatherData.temp
-  //         );
-  //       //   let fxTimeHH = [];
-  //       //   this.hourWeatherData.fxTime.forEach((element) => {
-  //       //     fxTimeHH.push(dayjs(element).format("HH"));
-  //       //   });
-  //       //   console.log("~~~~~~~~~~~~"+fxTimeHH);
-  //       //   this.initChart(fxTimeHH, this.hourWeatherData.temp);
-  //       this.initChart(
-  //           this.hourWeatherData.fxTime.map((element) =>
-  //       dayjs(element).format("HH")),
-  //       this.hourWeatherData.temp
-  //       )
-  //       });
-  //   },
-  //   initChart(xAxisData, seriesData) {
-  //     var chartDom = this.$refs.chartContainer;
-  //     var myChart = echarts.init(chartDom);
-  //     var option;
-
-  //     option = {
-  //       xAxis: {
-  //         type: "category",
-  //         data: xAxisData,
-  //       },
-  //       yAxis: {
-  //         type: "value",
-  //       },
-  //       series: [
-  //         {
-  //           data: seriesData,
-  //           type: "line",
-  //         },
-  //       ],
-  //     };
-
-  //     option && myChart.setOption(option);
-  //   },
-  // },
   methods: {
   // 获取api数据
   getData() {

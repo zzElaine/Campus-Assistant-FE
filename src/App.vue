@@ -1,8 +1,8 @@
 <template>
   <div id="app">
     <nav>
-      <router-link to="/">Home</router-link> |
-      <router-link to="/about">About</router-link>
+      <router-link to="/">未来24小时天气</router-link> |
+      <router-link to="/about">实时天气</router-link>
     </nav>
     <router-view/>
   </div>
