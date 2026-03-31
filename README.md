@@ -1,24 +1,87 @@
-# hfweather
+# 校园生活小助手
 
-## Project setup
+一个基于Vue3开发的校园生活服务平台，提供天气预报、失物招领等功能。
+
+## 功能特性
+
+### 天气预报
+- 实时天气信息展示
+- 未来天气趋势预测
+- 生活指数预报（运动、洗车、穿衣等）
+
+### 失物招领
+- 物品发布与管理
+- 物品搜索与分类
+- 联系方式查看
+- 用户权限控制（发布者可编辑删除）
+
+### 用户系统
+- 用户注册登录
+- 路由权限控制
+- 用户信息展示
+
+## 技术栈
+
+- **前端框架**: Vue 3 + Vue Router + Vuex
+- **UI组件库**: Element Plus
+- **HTTP客户端**: Axios
+- **状态管理**: Vuex
+- **构建工具**: Webpack/Vite
+- **样式**: CSS3 + SCSS
+
+## 项目结构
+
 ```
-yarn install
+src/
+├── components/          # 公共组件
+│   ├── GeoLocation.vue   # 地理位置组件
+│   ├── FutureWeater.vue  # 未来天气组件
+│   ├── LifeIndex.vue     # 生活指数组件
+│   ├── LostFound.vue     # 失物招领组件
+│   └── ...
+├── views/              # 页面视图
+│   ├── HomeView.vue     # 首页
+│   ├── AboutView.vue    # 关于页面
+│   └── LoginView.vue    # 登录页面
+├── router/             # 路由配置
+│   └── index.js
+├── store/              # 状态管理
+│   └── index.js
+├── utils/              # 工具函数
+└── App.vue             # 根组件
 ```
 
-### Compiles and hot-reloads for development
-```
+## 核心功能说明
+
+### 1. 登录注册认证
+- 密码要求：6-20位，包含大小写字母、数字、特殊字符
+- 注册时需要确认密码匹配
+- 进行用户名重复性检验
+- 登录后用户信息存储在localStorage中
+
+### 2. 失物招领系统
+- 支持物品信息的增删改查
+- 按物品分类和名称搜索
+- 基于用户ID的权限控制
+- 只有发布者才能编辑或删除自己的物品
+
+### 3. 天气服务
+- 使用和风天气API
+- 提供当前位置天气信息
+- 生活指数多维度展示
+
+## 安装与运行
+
+```bash
+# 安装依赖
+npm install
+
+# 开发环境运行
 yarn serve
-```
 
-### Compiles and minifies for production
-```
-yarn build
-```
 
-### Lints and fixes files
-```
-yarn lint
-```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+
+
+
+

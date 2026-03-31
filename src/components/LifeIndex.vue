@@ -53,21 +53,19 @@
     name: 'IndicesForecast',
     data() {
       return {
-        selectedTypes: ['1', '2', '3', '4', '6', '7'], // 修改默认选中的指数
+        selectedTypes: ['1', '2', '3', '5', '6','9'], // 修改默认选中的指数
         indexData: null,
         error: null,
         indicesTypes: [
           { value: '1', label: '运动指数' },
           { value: '2', label: '洗车指数' },
           { value: '3', label: '穿衣指数' },
-          { value: '4', label: '感冒指数' },
-          { value: '6', label: '紫外线指数' },
-          { value: '7', label: '空气污染' },
-          { value: '8', label: '空调指数' },
-          { value: '9', label: '过敏指数' },
-          { value: '12', label: '晾晒指数' },
-          { value: '13', label: '交通指数' },
-          { value: '14', label: '钓鱼指数' }
+          { value: '5', label: '紫外线指数' },
+          { value: '6', label: '旅游指数' },
+          { value: '9', label: '感冒指数' },
+          { value: '16', label: '防晒指数' },
+          { value: '11', label: '空调开启指数' }
+    
         ]
       };
     },
@@ -76,13 +74,16 @@
         location: state => state.location,
       })
     },
+    //解释代码：toggleType方法用于切换选中的指数类型
     methods: {
       toggleType(value) {
         const index = this.selectedTypes.indexOf(value);
+        // 如果未选中该类型，则添加到选中列表
         if (index === -1) {
           this.selectedTypes.push(value);
           this.fetchIndices();
         } else {
+          // 如果已选的指数类型数量大于1，则取消选择
           if (this.selectedTypes.length > 1) {
             this.selectedTypes.splice(index, 1);
             this.fetchIndices();
@@ -155,7 +156,7 @@
   
   .indices-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
     gap: 10px;
     margin: 20px 0;
   }
@@ -168,6 +169,7 @@
     cursor: pointer;
     transition: all 0.3s ease;
     background-color: #f5f5f5;
+    
   }
   
   .index-card:hover {

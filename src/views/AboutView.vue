@@ -1,20 +1,21 @@
+<!-- 展示失物招领界面 -->
 <template>
   <div class="about">
-    <GeoLocation/>
-    <NowWeather/>
-
+    <LostFound />
   </div>
-</template>
 
+  
+</template>
 <script>
-import GeoLocation from '@/components/GeoLocation.vue';
-import NowWeather from '@/components/NowWeather.vue';
+import LostFound from '@/components/LostFound.vue';
 
 export default {
   components:{
-    GeoLocation,
-    NowWeather,
+    LostFound,
+  }
+  }
 
-  }
-  }
 </script>
+<style scoped>
+
+</style>

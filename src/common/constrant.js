@@ -9,3 +9,5 @@ export const API_CITY = "https://geoapi.qweather.com/v2/city/lookup"
 export const API_NOW = "https://devapi.qweather.com/v7/weather/now"
 //天气指数api
 export const API_INDICES = "https://devapi.qweather.com/v7/indices/1d"
+//每日天气预报
+export const API_GRID = "https://devapi.qweather.com/v7/weather/3d"

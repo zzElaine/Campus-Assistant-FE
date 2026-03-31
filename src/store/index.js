@@ -1,18 +1,16 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import { createStore } from 'vuex'
 
-Vue.use(Vuex)
-
-export default new Vuex.Store({
+export default createStore({
   state: {
-    location:{
-      "name":"北京",
-      "id":"101010100",
-      "lat":"39.90499",
-      "lon":"116.40529",
-      "adm2":"北京",
-      "adm1":"北京市",
+    location: {
+      "name": "芜湖",
+      "id": "101220301",
+      "lat": "31.33250",
+      "lon": "118.37820",
+      "adm2": "芜湖",
+      "adm1": "安徽省",
     }
+  
   },
   mutations: {
     updateLocationMutation(state,location){
